@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T22:29:16+00:00",
+ "updated": "2026-12-09T22:35:23+00:00",
  "stories": [
   {
    "id": "uyuyanlarin-bekcisi",
@@ -261,6 +261,241 @@
      "Bir kavanoz ışık gibi, diye düşündü ozan.",
      "Gözleri ağırlaştı. Başı yavaşça göğsüne düştü. Nefesi, ateşin nefesine uydu. İçeri. Dışarı. İçeri. Dışarı.",
      "Ve Kartal Geçidi'nin tepesindeki hanın içinde, kar yağarken, ateş yanarken, son uyanık olan da uyudu."
+    ]
+   ]
+  },
+  {
+   "id": "batik-kutuphane",
+   "title": "Batık Kütüphane",
+   "genre": "Su altı, Büyü",
+   "mood": "dingin, gizemli",
+   "source": "özgün",
+   "minutes": 9,
+   "audio": null,
+   "audioBytes": 0,
+   "added": "2026-12-09",
+   "sections": [
+    [
+     "Denizin dibinde, ışığın artık ulaşamadığı yerde, bir kütüphane vardı.",
+     "Ne zaman battığını kimse bilmiyordu. Belki bir deprem yutmuştu onu, belki yükselen sular, belki de kendi isteğiyle, yavaşça, bir taşın suya gömülmesi gibi inmişti aşağıya. Şimdi kubbesi midye kabuklarıyla kaplıydı, sütunlarına deniz çiçekleri tutunmuştu ve kapısının önünde, iri, yaşlı bir kaplumbağa uyurdu.",
+     "Kütüphanenin bir bekçisi vardı. Adı Derin'di.",
+     "Derin, denizin altında doğmuş son insanlardan biriydi. Annesi de kütüphaneciydi, annesinin annesi de. Onların zamanında burada başka insanlar da yaşarmış; sokaklar, bahçeler, mercandan yapılmış küçük evler. Şimdi yalnızca Derin kalmıştı ve kütüphane. Ama Derin yalnızlıktan şikâyet etmezdi. Çünkü kütüphane hiçbir zaman gerçekten sessiz değildi."
+    ],
+    [
+     "Bu kütüphanedeki kitaplar kâğıttan değildi. Kâğıt suya dayanmazdı.",
+     "Kitaplar ışıktan yazılmıştı.",
+     "Raflarda, uzun, ince cam kavanozlar dizilirdi. Her kavanozun içinde, suyun içinde, yavaşça dönen, soluk bir ışık vardı. Mavi, yeşil, bazen hafif bir altın rengi. Bir kavanozu alıp kapağını açtığınızda ışık dışarı süzülür, suyun içinde açılır ve kelimelere dönüşürdü. Kelimeler bir süre önünüzde asılı kalır, okunmayı beklerdi. Sonra, siz okudukça, birer birer söner, kavanoza geri dönerdi.",
+     "Derin her gece bir kitap seçerdi. Kendisi için değil.",
+     "Balıklar için."
+    ],
+    [
+     "Akşam olduğunu Derin güneşten anlamazdı; burada güneş yoktu. Akşam olduğunu balıklardan anlardı.",
+     "Gündüzleri kütüphanenin çevresi telaşlı olurdu. Gümüş renkli sürüler hızla geçer, yengeçler taşların arasında koşturur, küçük, şeffaf karidesler sütunların etrafında dans ederdi. Ama bir saat gelirdi ki hepsi yavaşlardı. Sürüler dağılır, tek tek balıklar kütüphanenin kubbesinin altına süzülürdü. Yengeçler kabuklarına çekilir, karidesler bir köşede kümelenirdi. Ve hepsi, sessizce, Derin'i beklerdi.",
+     "Bu gece de öyle oldu.",
+     "Derin büyük salonun ortasındaki taş masaya oturdu. Etrafına baktı. Gölgelerin arasında yüzlerce küçük göz parlıyordu. Bir mürekkep balığı, çekingen, bir sütunun arkasından başını uzatmıştı. Yaşlı kaplumbağa bile kapının önünden kalkıp içeri girmiş, masanın yanına, her zamanki yerine yerleşmişti.",
+     "\"İyi akşamlar,\" dedi Derin.",
+     "Sesi suyun içinde yumuşak, uzun bir dalga gibi yayıldı. Balıklar kıpırdamadı ama Derin onların dinlediğini biliyordu.",
+     "\"Bu gece,\" dedi, \"size bir dağ masalı okuyacağım.\""
+    ],
+    [
+     "Rafların arasında yürüdü. Parmaklarını kavanozların üzerinde gezdirdi. Her birinin ışığı, dokunuşuyla biraz parlıyor, sonra yeniden sakinleşiyordu.",
+     "Sonunda en üst raftan, soluk yeşil bir ışık taşıyan küçük bir kavanoz aldı. Masaya döndü ve kapağını açtı.",
+     "Işık yavaşça yükseldi. Suyun içinde bir çiçek gibi açıldı. Ve kelimeler belirdi.",
+     "Derin okumaya başladı.",
+     "\"Bir zamanlar,\" dedi, \"denizin hiç görmediği bir yerde, karlı bir dağın tepesinde, bir çoban yaşardı. Çobanın bir sürüsü vardı. Her akşam sürüsünü ağıla getirir, kapıyı kapatır, ateşin başına oturur ve yıldızlara bakardı.\"",
+     "Balıklar dinliyordu.",
+     "\"Çoban hiç deniz görmemişti. Ama bir gece, rüyasında, bir deniz gördü. Mavi, derin, sonsuz. Ve denizin dibinde, ışıktan yapılmış kitaplarla dolu bir kütüphane.\"",
+     "Derin bir an durdu. Gülümsedi. Bu kitabı daha önce okumuştu ama bu cümleye her gelişinde aynı tatlı ürperti içinde dolaşırdı. Sanki biri, çok uzaktan, dağların ardından, ona el sallıyormuş gibi.",
+     "\"Çoban uyandığında,\" diye devam etti, \"rüyasını unutmadı. Her akşam, ateşin başında, o denizi düşündü. O kütüphaneyi. Ve kütüphanede birinin, şu anda, belki de onun hikâyesini okuduğunu hayal etti.\""
+    ],
+    [
+     "Işık kelimeler okundukça yavaş yavaş sönüyor, kavanoza geri dönüyordu. Salonun içi de onunla birlikte kararıyordu; ama korkutucu bir karanlık değildi bu. Suyun kendi karanlığıydı. Derin, yumuşak, kucaklayan.",
+     "Derin okumaya devam etti. Çobanın kışlarını anlattı. Karın sessizliğini. Ağılın içinde birbirine sokulan kuzuların sıcaklığını. Uzaklarda uluyan bir kurdu ve çobanın ona kızmadığını, çünkü kurdun da yalnızca üşüdüğünü bildiğini. Baharı anlattı; karların eriyişini, derelerin taşışını, dağın yamaçlarında birden açan sarı çiçekleri.",
+     "Mürekkep balığı sütunun arkasından çıkmış, masanın kenarına konmuştu. Rengini değiştirmişti; şimdi soluk, yumuşak bir pembeydi. Mürekkep balıkları huzurlu olduklarında bu renge bürünürdü.",
+     "Gümüş balıklardan biri, en küçüğü, Derin'in omzunun hemen üstünde, kıpırtısız, asılı duruyordu. Gözleri kapalıydı. Balıklar gözlerini kapatamazdı aslında; ama Derin, bu kütüphanede, birçok şeyin olması gerektiği gibi olmadığını çoktan öğrenmişti."
+    ],
+    [
+     "\"Ve sonunda,\" dedi Derin, kitabın son sayfalarına geldiğinde, sesi neredeyse bir fısıltıya inmişti, \"çoban yaşlandı. Sürüsünü bir gence bıraktı. Ama akşamları yine ateşin başına oturdu. Yine yıldızlara baktı. Ve yine o denizi düşündü.\"",
+     "\"Bir gece, ateşin başında, uykuya daldı. Ve rüyasında, son bir kez, o kütüphaneyi gördü. Bu sefer içeri girdi. Rafların arasında yürüdü. Ve en üst rafta, soluk yeşil bir ışık taşıyan küçük bir kavanoz buldu.\"",
+     "Derin durdu.",
+     "Kavanozdaki son ışık, son kelimeler, önünde asılıydı.",
+     "\"Kavanozu açtı,\" diye okudu, çok yavaş. \"Ve içinde kendi hikâyesini buldu.\"",
+     "Işık söndü."
+    ],
+    [
+     "Salon karanlıktı artık. Tamamen değil; uzak bir köşede, bir deniz anası, kendi içinden, solgun mavi bir ışık yayıyordu. Ama o ışık bir şey göstermek için değildi. Yalnızca orada olmak içindi.",
+     "Derin kavanozun kapağını kapattı. Kalkmadı. Öylece oturdu.",
+     "Etrafındaki balıklar uyuyordu. Gümüş sürü, kubbenin altında, yavaşça dönen tek bir bulut gibi asılı kalmıştı. Yengeçler kabuklarının içindeydi. Mürekkep balığı masanın kenarında, kollarını kendine sarmış, pembe ve sakin. Yaşlı kaplumbağa başını kabuğuna çekmişti.",
+     "Derin, çobanı düşündü. Dağın tepesinde, ateşin başında, yıldızlara bakan çobanı. Gerçekten var olmuş muydu? Belki. Belki de yalnızca bir hikâyeydi. Ama bir hikâye olsa bile, diye düşündü, bir yerlerde, bir zamanlar, biri onu yazmıştı. Ve o biri de belki, bir gece, ateşin başında, bir denizi düşünmüştü.",
+     "Hikâyeler böyleydi. Birinin rüyasından diğerinin rüyasına geçerlerdi. Dağdan denize, denizden dağa. Hiç durmadan. Hiç yorulmadan."
+    ],
+    [
+     "Derin kollarını masaya koydu, başını kollarının üstüne yasladı.",
+     "Su ılıktı. Akıntı, çok hafif, saçlarını okşuyordu. Uzaklardan, derinlerden, bir balinanın şarkısı geliyordu; o kadar uzaktan ki sesten çok, suyun içinde bir titreşim gibi hissediliyordu. Uzun, alçak, ağır bir nota. Sonra bir başkası. Sonra uzun bir sessizlik.",
+     "Derin gözlerini kapadı.",
+     "Kütüphane, denizin dibinde, karanlıkta, uyuyanları korudu. Raflarındaki yüzlerce kavanoz, yüzlerce hikâye, sessizce ışıldadı. Her biri bir sonraki geceyi, bir sonraki okuyucuyu bekledi.",
+     "Ve çok uzakta, denizin hiç görmediği bir yerde, karlı bir dağın tepesinde, belki, bir ateş yanıyordu."
+    ]
+   ]
+  },
+  {
+   "id": "tasin-kalbi",
+   "title": "Taşın Kalbi",
+   "genre": "Yer altı, Büyü",
+   "mood": "derin, huzurlu",
+   "source": "özgün",
+   "minutes": 8,
+   "audio": null,
+   "audioBytes": 0,
+   "added": "2026-12-09",
+   "sections": [
+    [
+     "Yerin altında, güneşin hiç bilmediği bir şehirde, haritacı Ayaz son yürüyüşüne çıkıyordu.",
+     "Otuz iki yıldır mağaraların haritasını çiziyordu. Şehrin altındaki tünelleri, tünellerin altındaki galerileri, galerilerin altındaki, adı bile konmamış, kimsenin inmeye cesaret edemediği o derin boşlukları. Elindeki fener ve sırtındaki küçük çantayla, haftalarca, bazen aylarca, karanlığın içinde yürür, yürüdüğü her yeri ince, sabırlı çizgilerle kâğıda dökerdi.",
+     "Şimdi yaşlanmıştı. Dizleri eskisi gibi değildi; nefesi de. Yarın haritaları, kalemlerini, fenerini genç bir çırağa teslim edecekti.",
+     "Ama bu gece, son bir kez, Taşın Kalbi'ne inecekti."
+    ],
+    [
+     "Şehrin kendisi, yer altında olmasına rağmen, karanlık değildi.",
+     "Duvarlarda, tavanlarda, sokakların kenarlarında ışıldayan mantarlar büyürdü. Bazıları mavi, bazıları soluk yeşil, bazıları da tıpkı bir mumun alevi gibi sıcak, turuncu. Şehrin insanları onları özenle yetiştirir, sular, budar, her mevsim yeni renkler denerdi. Çocuklar mantar ışığında doğar, mantar ışığında oyun oynar, mantar ışığında uyurdu.",
+     "Ayaz evinden çıktığında sokaklar boştu. Şehir uyuyordu. Yalnızca mantarlar uyanıktı; kendi içlerinden, yavaşça, nefes alır gibi parlayıp sönüyorlardı.",
+     "Kemerli bir geçitten geçti. Sonra dar, döner bir merdivenden indi. Merdivenin her basamağı, yüzyıllar boyunca inip çıkan ayakların altında, ortadan çukurlaşmıştı. Ayaz bu çukurlara basarak indi, tıpkı kendisinden önce inenler gibi.",
+     "Merdivenin dibinde şehir bitiyordu. Mantarlar seyreliyordu. Ve önünde, karanlığa doğru uzanan, eski, geniş bir tünel başlıyordu.",
+     "Ayaz fenerini yaktı."
+    ],
+    [
+     "Tünelde yürümek, Ayaz için, hep bir tür dinlemekti.",
+     "Mağaraların bir sesi vardı. İnsanlar bunu bilmezdi; çünkü bu sesi duymak için uzun süre sessiz kalmak gerekirdi. Saatlerce. Günlerce. Ancak o zaman, kendi kalbinin ve kendi nefesinin sesinin altında, taşın sesi duyulmaya başlardı.",
+     "Damlayan su. Bu en belirgin olanıydı. Bir yerlerden, sabırla, ritimle düşen damlalar. Tık. Bir süre sessizlik. Tık. Ayaz bazen damlaları sayarak yürürdü; bin damla, bir saat gibi.",
+     "Rüzgâr. Evet, yerin altında da rüzgâr vardı. Tünellerin ağzından, dünyanın yüzeyinden, çok uzaklardan gelen hafif bir esinti; mağaraların içinde dolaşan, köşelerde iç çeken, dar geçitlerde ıslık çalan.",
+     "Ve bir de, en derinde, taşın kendisi. Ayaz bunu tarif edemezdi. Bir uğultu değildi tam olarak; bir titreşim de değildi. Daha çok bir varlık hissiydi. Dünyanın, en derinden, yavaşça, çok yavaşça yaşadığını hissetmek. Dağların büyüdüğünü, kayaların kaydığını, kıtaların, binlerce yıl boyunca, bir uyurgezer gibi, adım adım yer değiştirdiğini."
+    ],
+    [
+     "Saatler geçti.",
+     "Tünel daraldı, sonra genişledi, sonra yeniden daraldı. Ayaz bir yerde eğilerek, bir yerde yan yatarak geçti. Bir yerde, ayaklarının altında, kara, durgun bir göl uzanıyordu; üzerinden geçen dar taş köprüyü yıllar önce kendisi bulmuş, haritasına işlemişti. Feneri suya yansıyor, suyun derinliklerinde ikinci bir fener, ikinci bir Ayaz yürüyordu.",
+     "Gölün ortasında durdu. Fenerini kıstı.",
+     "Karanlık bir anda her yeri kapladı. Ama tamamen değil. Gölün dibinde, çok aşağıda, küçük, mavi noktalar belirdi. Önce bir, sonra beş, sonra yüzlerce. Kör balıklar. Güneşi hiç görmemiş, gözleri hiç açılmamış, ama kendi ışıklarını kendileri üreten, sessiz, yavaş balıklar.",
+     "Ayaz onları seyretti. Balıklar karanlığın içinde, yavaşça, hiç acele etmeden süzülüyordu. Hiçbir yere gitmiyorlardı. Yalnızca oradaydılar.",
+     "\"Merhaba,\" dedi Ayaz, çok alçak sesle.",
+     "Balıklar cevap vermedi. Ama ışıkları, bir an, sanki birlikte, biraz daha parladı."
+    ],
+    [
+     "Gece yarısını çoktan geçmişti ki, sonunda vardı.",
+     "Tünel birden açıldı ve Ayaz, otuz iki yıl önce ilk kez geldiğinde yaptığı gibi, eşikte durup nefesini tuttu.",
+     "Taşın Kalbi, bir mağara değildi. Bir mabetti.",
+     "Kubbesi o kadar yüksekti ki fenerin ışığı tavana ulaşamıyordu. Duvarlardan, tavandan, zeminden kristaller yükseliyordu; bazıları bir insan boyunda, bazıları bir ağaç kadar uzun. Saydam, soluk mor, soluk pembe, ve bazıları, en derinde, neredeyse beyaz. Fenerin ışığı onlara çarptığında kırılıyor, bölünüyor, yüzlerce küçük gökkuşağına dönüşüp duvarlarda dans ediyordu.",
+     "Ve ses. Burada taşın sesi o kadar belirgindi ki duymak için dinlemeye gerek yoktu. Kristaller, yerin derinlerinden gelen o yavaş titreşimle birlikte, hafifçe titriyor, birbirlerine dokunmadan, birbirleriyle konuşuyordu. Bir çan sesi gibiydi ama çanlardan çok daha yumuşak. Bir koro gibiydi ama hiçbir insan sesi bu kadar derin olamazdı.",
+     "Ayaz içeri girdi. Mabedin ortasında, iki dev kristalin arasında, düz, pürüzsüz bir taş vardı. Gençliğinde, ilk geldiğinde, buraya oturmuştu. Şimdi de oturdu.",
+     "Fenerini söndürdü."
+    ],
+    [
+     "Karanlıkta, kristallerin şarkısı daha da belirginleşti.",
+     "Ayaz gözlerini kapadı, gerçi gözlerini açmakla kapamak arasında artık bir fark yoktu. Sırtını kristallerden birine dayadı. Kristal serindi, ama soğuk değildi. Hafifçe titriyordu; çok hafif. Ayaz o titreşimin, sırtından omuzlarına, omuzlarından kollarına, kollarından parmak uçlarına yayıldığını hissetti.",
+     "Otuz iki yılı düşündü. Çizdiği bütün haritaları. Kaybolduğu, korktuğu, yolunu yeniden bulduğu bütün geceleri. Bulduğu gölleri, şelaleleri, kör balıkları. Ve hiçbir zaman bulamadığı, belki de hiç olmayan, ama hep aradığı şeyleri.",
+     "Hiçbir pişmanlık hissetmedi. Yalnızca bir tür tamamlanmışlık. Bir kitabın son sayfasını çevirmek gibi; hüzünlü, ama aynı zamanda, tuhaf bir şekilde, rahatlatıcı.",
+     "Yarın çırağına haritaları verecekti. Ama bu yeri haritaya hiç işlememişti. Otuz iki yıldır. Hiçbir zaman.",
+     "Bazı yerler, diye düşündü, haritaya geçmemeliydi. Bazı yerler yalnızca bulunmalıydı.",
+     "Çırak da bir gün, kendi başına, onu bulacaktı. Belki. Ve o da, belki, bu taşa oturacak, fenerini söndürecek, dinleyecekti."
+    ],
+    [
+     "Kristaller şarkı söylemeye devam etti.",
+     "Ayaz'ın nefesi yavaşladı. Kalbinin atışı, taşın titreşimine uydu. Ya da taşın titreşimi onun kalbine. Artık hangisi hangisine uyuyordu, bilmiyordu.",
+     "Bir damla düştü, uzaklarda bir yerde. Tık.",
+     "Bir rüzgâr esti, çok uzaklardan, dünyanın yüzeyinden, belki bir ormandan, belki bir denizden geçip gelmiş. Kristallerin arasından süzüldü, Ayaz'ın saçlarına dokundu, sonra karanlığın içinde kayboldu.",
+     "Bir damla daha. Tık.",
+     "Ayaz, yerin altında, dünyanın kalbinin hemen yanında, kristallerin şarkısını dinleyerek, uyudu.",
+     "Ve dünya, binlerce yıllık uykusunda, yavaşça, onunla birlikte nefes aldı."
+    ]
+   ]
+  },
+  {
+   "id": "bulbul-andersen",
+   "title": "Bülbül",
+   "genre": "Klasik, Masal",
+   "mood": "hüzünlü, şifalı",
+   "source": "H. C. Andersen'in \"Nattergalen\" (1843) masalından serbest uyarlama",
+   "minutes": 10,
+   "audio": null,
+   "audioBytes": 0,
+   "added": "2026-12-09",
+   "sections": [
+    [
+     "Çok eskiden, uzak doğuda, bir imparatorun sarayı vardı ve o saray, dünyadaki bütün sarayların en güzeliydi.",
+     "İnce, beyaz porselenden yapılmıştı. O kadar ince, o kadar kırılgandı ki koridorlarında yürürken insan nefesini tutar, bir şeye dokunmamak için ellerini arkasında birleştirirdi. Bahçesinde dünyanın her yerinden getirilmiş çiçekler açardı. En güzellerinin saplarına minik gümüş çanlar bağlanmıştı; yanlarından geçenler, çanların sesini duyup dönüp çiçeklere bakmadan edemesinler diye.",
+     "Bahçe o kadar büyüktü ki bahçıvanlar bile nerede bittiğini bilmezdi. Yürüdükçe uzar, sonunda bir ormana dönüşürdü. Ve orman, ağır, yaşlı ağaçlarıyla, iniş aşağı denize kadar uzanırdı.",
+     "O ormanda, denizin hemen kenarındaki bir dalda, bir bülbül yaşardı."
+    ],
+    [
+     "Bülbül öyle güzel ötüyordu ki geceleri ağlarını toplamaya gelen yoksul balıkçı, işini bırakır, kürekleri suya bırakıp dinlerdi. \"Tanrım,\" derdi, \"ne güzel.\" Sonra işine dönerdi ve bülbülü unuturdu. Ama ertesi gece, bülbül yine ötmeye başladığında, aynı sözleri yeniden söylerdi. \"Tanrım, ne güzel.\"",
+     "Dünyanın her yerinden gezginler imparatorun şehrine gelir, sarayı, bahçeyi görür, hayran kalırlardı. Ama evlerine döndüklerinde, anlattıkları en güzel şey hep aynıydı. \"Ama bülbül,\" derlerdi, \"hepsinden güzeldi.\"",
+     "Kitaplar yazıldı. Bilginler saraydan, bahçeden, porselen kulelerden sayfalarca söz ettiler. Ama hepsi, en güzel övgülerini, ormandaki o küçük, gri kuşa sakladılar."
+    ],
+    [
+     "Bu kitaplardan biri bir gün imparatorun eline geçti.",
+     "İmparator altın tahtında oturup okudu, okudu ve şaşırdı. \"Bülbül mü?\" dedi. \"Benim bahçemde öyle bir kuş mu var? Nasıl olur da ben bunu bir kitaptan öğrenirim?\"",
+     "Baş vezirini çağırttı. \"Bu gece,\" dedi, \"o kuşu buraya getireceksiniz. Getiremezseniz, bütün saray mensupları akşam yemeğinden sonra karınlarına tekme yiyecek.\"",
+     "Baş vezir sarayın bütün odalarına koştu, bütün koridorlarına, bütün merdivenlerine. Kimse bülbülü bilmiyordu. Sonunda mutfakta, bulaşıkları yıkayan küçük, yoksul bir kıza rastladı.",
+     "\"Bülbül mü?\" dedi kız. \"Onu iyi tanırım. Her akşam annemin evine artan yemekleri götürürüm; deniz kenarında oturur o. Dönüşte yorulur, ormanda dinlenirim. İşte o zaman bülbülü duyarım. Gözlerim yaşarır; sanki annem beni öpüyormuş gibi.\"",
+     "Bütün saray, kızın peşine takılıp ormana gitti.",
+     "Yolda bir inek böğürdü. \"İşte bu!\" dedi saraylılardan biri. \"Ne güçlü bir ses, küçücük bir hayvana göre!\"",
+     "\"Hayır,\" dedi kız. \"O bir inek.\"",
+     "Bir bataklıkta kurbağalar vıraklıyordu. \"İşte bu,\" dedi bir diğeri. \"Tıpkı tapınak çanları gibi.\"",
+     "\"Hayır,\" dedi kız. \"Onlar kurbağa. Ama şimdi, birazdan, duyacaksınız.\"",
+     "Ve bülbül ötmeye başladı."
+    ],
+    [
+     "\"İşte,\" dedi kız. \"Dinleyin. Orada, dalda.\"",
+     "Saraylılar baktılar. Küçük, gri, sıradan bir kuş gördüler.",
+     "\"Bu mu?\" dedi baş vezir. \"Hiç böyle hayal etmemiştim. Ne kadar sade! Herhalde bu kadar çok soylu insanı görünce rengi atmış olmalı.\"",
+     "Ama bülbül ötmeye devam etti ve onlar sustular.",
+     "Bülbülü saraya getirdiler. O akşam bütün saray bayram yeri gibiydi. Porselen duvarlar, döşemeler, binlerce altın kandilin ışığında parlıyordu. Salonun ortasına altından bir tünek kondu. Bütün saray oradaydı; mutfaktaki küçük kıza bile, artık gerçek bir saray aşçısı ünvanıyla, kapının arkasından dinleme izni verilmişti.",
+     "İmparator başıyla işaret etti. Bülbül ötmeye başladı.",
+     "Öyle güzel öttü ki imparatorun gözlerinden yaşlar boşaldı, yanaklarından süzüldü. Bülbül daha da güzel öttü; sesi doğrudan kalbe gidiyordu. İmparator o kadar mutlu oldu ki kendi altın terliğini bülbülün boynuna asmak istedi.",
+     "Ama bülbül teşekkür etti ve istemedi. \"İmparatorun gözlerinde yaşlar gördüm,\" dedi. \"Bu benim için en büyük hazinedir. Bir imparatorun gözyaşlarında tuhaf bir güç vardır. Bu kadar ödül bana yeter.\""
+    ],
+    [
+     "Bülbül sarayda kaldı. Kendine ait bir kafesi vardı; gündüz iki, gece bir kez dışarı çıkma izni. Her çıkışında, ayağına bağlanmış ipek kurdeleleri tutan on iki uşak eşlik ediyordu ona. Bunda pek bir zevk yoktu.",
+     "Bir gün imparatora büyük bir kutu geldi. Üzerinde \"Bülbül\" yazıyordu.",
+     "İçinde, mekanik, yapma bir bülbül vardı. Gerçeğine benziyordu, ama baştan aşağı elmas, yakut ve safirle kaplıydı. Kurulduğunda, gerçek bülbülün şarkılarından birini söylüyor, parlayan kuyruğu inip kalkıyordu.",
+     "Herkes bayıldı. İki kuşu birlikte öttürmeyi denediler. Ama olmadı. Gerçek bülbül kendi bildiği gibi, içinden geldiği gibi ötüyordu; yapma kuş ise yalnızca tek bir ezgiyi, hep aynı ölçüyle.",
+     "Sonra yapma kuşu tek başına öttürdüler. Otuz üç kez, hep aynı ezgi. Hiç yorulmadı.",
+     "Ve o sırada, kimse fark etmeden, gerçek bülbül açık pencereden süzülüp gitti. Ormanına, denizin kenarındaki dalına.",
+     "\"Ne nankör yaratık,\" dedi saraylılar. \"Ama zaten en iyi kuş bizde kaldı.\""
+    ],
+    [
+     "Yıllar geçti.",
+     "Yapma kuş imparatorun yatağının yanındaki ipek bir yastıkta durur, her akşam kurulur, aynı şarkıyı söylerdi. Bütün şehir o şarkıyı ezbere bilirdi.",
+     "Bir akşam, imparator yatağında yatıp yapma kuşu dinlerken, kuşun içinden bir şey kırıldı. \"Vızzz,\" dedi. Bütün çarklar boşa döndü. Ve şarkı durdu.",
+     "Saatçiler çağrıldı. Kuşu açtılar, kurcaladılar, biraz onardılar. Ama dişliler aşınmıştı. Artık yılda yalnızca bir kez kurulabilirdi; o da zar zor."
+    ],
+    [
+     "Beş yıl daha geçti ve imparator ağır hastalandı.",
+     "Soğuk, solgun, büyük yatağında yatıyordu. Bütün saray öldüğünü düşünüyordu; çoktan yeni bir imparator seçmişlerdi bile. Koridorlarda yere kumaş serilmişti, adım sesleri duyulmasın diye. Ve her yer, her yer, çok sessizdi.",
+     "Ama imparator henüz ölmemişti.",
+     "Gözlerini açtığında, göğsünün üzerinde birinin oturduğunu gördü. Ölüm'dü bu. Başında imparatorun altın tacını taşıyordu; bir elinde kılıcını, bir elinde sancağını. Yatağın kadife perdelerinin kıvrımlarından tuhaf yüzler bakıyordu; bazıları çirkin, bazıları tatlı, yumuşak. Bunlar imparatorun yaptığı iyiliklerle kötülüklerdi ve şimdi, Ölüm göğsünde otururken, hepsi ona bakıyordu.",
+     "\"Müzik!\" diye fısıldadı imparator. \"Müzik çalın, onları duymayayım!\"",
+     "Ama yapma kuş sessizdi. Onu kuracak kimse yoktu.",
+     "Ve Ölüm, büyük, boş gözleriyle, imparatora bakmaya devam etti."
+    ],
+    [
+     "Tam o sırada, pencerenin önünden, en güzel şarkı yükseldi.",
+     "Gerçek bülbüldü. İmparatorun hasta olduğunu duymuş, ona umut ve teselli getirmek için gelmişti.",
+     "Bülbül öttükçe, perdelerin arasındaki yüzler soldu, silindi. İmparatorun zayıf bedeninde kan daha hızlı akmaya başladı. Ve Ölüm bile dinledi. \"Devam et, küçük bülbül,\" dedi. \"Devam et.\"",
+     "\"Bana o altın kılıcı verirsen,\" dedi bülbül. \"O güzel sancağı. İmparatorun tacını.\"",
+     "Ölüm her şarkı için bir hazineyi verdi. Bülbül ötmeye devam etti.",
+     "Sessiz kilise bahçesinden söz etti. Beyaz güllerin açtığı, ıhlamur ağaçlarının kokduğu, taze çimenlerin yaşayanların gözyaşlarıyla sulandığı o yerden. Ölüm o bahçeyi o kadar özledi ki serin, beyaz bir sis gibi pencereden süzülüp gitti."
+    ],
+    [
+     "\"Teşekkür ederim,\" dedi imparator. \"Seni ülkemden kovdum. Yine de geldin, kötü görüntüleri yatağımdan uzaklaştırdın, Ölüm'ü kalbimden kovdun. Seni nasıl ödüllendirebilirim?\"",
+     "\"Beni zaten ödüllendirdin,\" dedi bülbül. \"İlk şarkımda gözlerinde yaşlar gördüm. Bunu asla unutmayacağım. Şimdi uyu. İyileşip güçleneceksin. Ben sana şarkı söyleyeceğim.\"",
+     "\"Benimle kal,\" dedi imparator.",
+     "\"Sarayda yaşayamam,\" dedi bülbül. \"Ama istediğim zaman geleyim. Akşamları, pencerenin önündeki dala konup sana şarkı söyleyeyim. Mutlu olanları, acı çekenleri anlatayım. Sana uzak kalan her şeyi; balıkçının kulübesini, köylünün damını. Tacını değil, kalbini seviyorum.\"",
+     "Ve bülbül ötmeye başladı.",
+     "İmparator gözlerini kapadı. Nefesi yavaşladı, derinleşti. Yüzüne, yıllardır görülmemiş bir renk geldi.",
+     "Bülbül, pencerenin önündeki dalda, gece boyunca öttü. Yavaş, yumuşak, sabırlı. Ay yükseldi, bahçenin üzerinden geçti, porselen kulelerin arkasına indi.",
+     "Ve imparator, uzun, derin, şifalı bir uykuya daldı.",
+     "Sabah, güneş pencereden içeri vurduğunda, uyandı. İyileşmişti.",
+     "Ama o sabaha daha çok vardı. Şimdi, şu an, yalnızca gece vardı. Ve bülbülün şarkısı."
     ]
    ]
   }
