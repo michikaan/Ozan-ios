@@ -1,8 +1,10 @@
 # Yeni ya da değişen hikayeleri seslendirir ve çevrimiçi kataloğa (pages dalı → GitHub Pages) koyar.
 # Uygulama açıldığında kataloğu buradan indirir; uygulamayı yeniden derlemek gerekmez.
 #
-# Seslendirme anahtarı: GitHub → Settings → Secrets and variables → Actions
+# Anahtar yoksa Edge'in Türkçe nöral sesiyle (tr-TR-EmelNeural) seslendirir; anahtar eklenirse o kullanılır:
+#   GitHub → Settings → Secrets and variables → Actions
 #   AZURE_SPEECH_KEY + AZURE_SPEECH_REGION   ya da   ELEVENLABS_API_KEY (+ isteğe bağlı ELEVEN_VOICE_ID)
+#   Ses değiştirmek için Variables altında EDGE_VOICE = tr-TR-AhmetNeural
 name: Hikaye kataloğu
 
 on:
@@ -34,8 +36,12 @@ jobs:
             git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           fi
 
+      - name: Seslendirme aracı
+        run: pip install --quiet edge-tts
+
       - name: Seslendir ve kataloğu yaz
         env:
+          EDGE_VOICE: ${{ vars.EDGE_VOICE }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
           AZURE_VOICE: ${{ secrets.AZURE_VOICE }}

@@ -4,6 +4,7 @@
 Yalnızca sesi olmayan ya da metni değişen hikayeler seslendirilir; böylece kota boşa gitmez.
 Sağlayıcı ortam değişkenlerinden seçilir (Codemagic'te gizli değişken olarak tanımlanır):
 
+  Edge:       anahtar gerekmez (pip install edge-tts + ffmpeg); isteğe bağlı EDGE_VOICE, EDGE_RATE, EDGE_PITCH
   Azure:      AZURE_SPEECH_KEY, AZURE_SPEECH_REGION   (isteğe bağlı: AZURE_VOICE, varsayılan tr-TR-EmelNeural)
   ElevenLabs: ELEVENLABS_API_KEY                      (isteğe bağlı: ELEVEN_VOICE_ID)
 
@@ -94,6 +95,69 @@ def azure(units, first):
     )
 
 
+# ---------------------------------------------------------------- Edge (hesapsız)
+def edge(sections):
+    """Microsoft Edge'in sesli okuma servisi: Azure'un nöral sesleri, anahtar gerektirmez.
+    Resmî bir API değildir; çalışmaz hale gelirse Azure ya da ElevenLabs anahtarı eklenir."""
+    import asyncio
+    import subprocess
+    import tempfile
+
+    import edge_tts
+
+    voice = os.environ.get("EDGE_VOICE") or "tr-TR-EmelNeural"
+    rate = os.environ.get("EDGE_RATE") or "-12%"
+    pitch = os.environ.get("EDGE_PITCH") or "-4Hz"
+    tmp = pathlib.Path(tempfile.mkdtemp())
+
+    units = []
+    for si, sec in enumerate(sections):
+        for pi, p in enumerate(sec):
+            pause = 2.0 if (si == 0 and pi == 0) else (SECTION_PAUSE if pi == 0 else PARA_PAUSE)
+            units.append((p, pause))
+
+    async def speak(i, text):
+        path = tmp / f"p{i:04}.mp3"
+        for attempt in range(5):
+            try:
+                await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path))
+                if path.exists() and path.stat().st_size > 0:
+                    return path
+            except Exception as e:  # ağ hatası, hız sınırı
+                print(f"  tekrar deneniyor ({e.__class__.__name__})")
+            await asyncio.sleep(3 * (attempt + 1))
+        raise SystemExit("Edge seslendirmesi başarısız")
+
+    async def run():
+        out = []
+        for i, (text, _) in enumerate(units):
+            out.append(await speak(i, text))
+            if (i + 1) % 10 == 0:
+                print(f"  {i + 1}/{len(units)} paragraf ✓")
+        return out
+
+    files = asyncio.run(run())
+
+    silences = {}
+    def silence(sec):
+        if sec not in silences:
+            f = tmp / f"s{int(sec * 1000)}.mp3"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                            "anullsrc=r=24000:cl=mono", "-t", str(sec), "-b:a", "48k", str(f)], check=True)
+            silences[sec] = f
+        return silences[sec]
+
+    lst = tmp / "list.txt"
+    with lst.open("w") as fh:
+        for (text, pause), f in zip(units, files):
+            fh.write(f"file '{silence(pause)}'\nfile '{f}'\n")
+        fh.write(f"file '{silence(3.0)}'\n")
+    out = tmp / "out.mp3"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-ac", "1", "-ar", "24000", "-b:a", "48k", str(out)], check=True)
+    return out.read_bytes()
+
+
 # ---------------------------------------------------------------- ElevenLabs
 def elevenlabs(units, first, prev_text="", next_text=""):
     key = os.environ["ELEVENLABS_API_KEY"]
@@ -119,6 +183,8 @@ def elevenlabs(units, first, prev_text="", next_text=""):
 
 def render(s, prov):
     """Bir hikayenin tamamını seslendirir, mp3 baytlarını döndürür."""
+    if prov == "edge":
+        return edge(s["sections"])
     groups = chunks(s["sections"])
     audio = bytearray()
     for i, g in enumerate(groups):
@@ -140,7 +206,11 @@ def provider():
         return "elevenlabs"
     if os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"):
         return "azure"
-    return None
+    try:
+        import edge_tts  # noqa: F401
+        return "edge"
+    except ImportError:
+        return None
 
 
 def main():
