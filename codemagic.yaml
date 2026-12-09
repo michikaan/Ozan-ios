@@ -1,0 +1,61 @@
+# Ozan — Codemagic iş akışı (Mac gerekmez)
+#
+# ozan-adhoc: hikayeleri seslendirir (anahtar varsa), Xcode projesini üretir, iPhone için
+# Ad Hoc profil oluşturur ve IPA derler. IPA, Ozan-Kur.bat ile USB üzerinden kurulur.
+#
+# Seslendirme anahtarları: Codemagic → bu uygulama → Environment variables → "ozan_tts" grubu
+# (AZURE_SPEECH_KEY + AZURE_SPEECH_REGION, ya da ELEVENLABS_API_KEY). Grup yoksa iPhone sesi kullanılır.
+
+workflows:
+  ozan-adhoc:
+    name: Ozan → Ad Hoc IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Ritim ASC
+    environment:
+      xcode: latest
+      ios_signing:
+        # Yalnızca Apple Distribution sertifikasını anahtar zincirine yüklemek için (Ritim'in profiliyle).
+        # Ozan'ın Ad Hoc profili aşağıda betikle oluşturulur.
+        distribution_type: app_store
+        bundle_identifier: com.michikaan.ritim
+      vars:
+        RITIM_UDIDS: "00008120-001855541E46601E"
+    cache:
+      cache_paths:
+        - $HOME/ozan_audio
+    scripts:
+      - name: Araçlar
+        script: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Hikayeleri seslendir
+        script: |
+          set -euo pipefail
+          mkdir -p "$HOME/ozan_audio" Audio
+          cp -n "$HOME"/ozan_audio/* Audio/ 2>/dev/null || true
+          python3 scripts/narrate.py
+          cp Audio/*.mp3 Audio/*.hash "$HOME/ozan_audio/" 2>/dev/null || true
+      - name: Kütüphane ve proje
+        script: |
+          set -euo pipefail
+          python3 scripts/build_library.py
+          xcodegen generate
+      - name: Ad Hoc profil
+        script: bash scripts/adhoc_profile.sh
+      - name: IPA derle
+        script: |
+          set -euo pipefail
+          BUILD=$(date -u +%y%m%d%H%M)
+          xcode-project use-profiles --profile "$HOME/adhoc_profiles/*.mobileprovision" --archive-method ad-hoc
+          if ! xcode-project build-ipa --project Ozan.xcodeproj --scheme Ozan \
+               --archive-xcargs "CURRENT_PROJECT_VERSION=$BUILD"; then
+            echo "===== xcodebuild hataları ====="
+            grep -h "error:" /tmp/xcodebuild_logs/*.log | sort -u | head -60 || true
+            exit 1
+          fi
+          ls -la build/ios/ipa
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - Audio/*.mp3
+      - /tmp/xcodebuild_logs/*.log

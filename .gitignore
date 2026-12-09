@@ -1,0 +1,6 @@
+Ozan.xcodeproj/
+App/Info.plist
+Audio/*.mp3
+Audio/*.hash
+build/
+.DS_Store
