@@ -88,7 +88,7 @@ final class Player: NSObject, ObservableObject {
         stopAll(save: true)
         story = s
         elapsed = 0; duration = 0; paragraph = 0
-        if let url = s.audioURL, let p = try? AVAudioPlayer(contentsOf: url) {
+        if let url = s.localAudioURL, let p = try? AVAudioPlayer(contentsOf: url) {
             usesDeviceVoice = false
             p.delegate = self
             p.prepareToPlay()

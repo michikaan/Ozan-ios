@@ -70,7 +70,7 @@ def post(url, headers, body, tries=4):
 # ---------------------------------------------------------------- Azure
 def azure(units, first):
     key, region = os.environ["AZURE_SPEECH_KEY"], os.environ["AZURE_SPEECH_REGION"]
-    voice = os.environ.get("AZURE_VOICE", "tr-TR-EmelNeural")
+    voice = os.environ.get("AZURE_VOICE") or "tr-TR-EmelNeural"
     body = []
     if first:
         body.append('<break time="2000ms"/>')
@@ -87,7 +87,7 @@ def azure(units, first):
         {
             "Ocp-Apim-Subscription-Key": key,
             "Content-Type": "application/ssml+xml",
-            "X-Microsoft-OutputFormat": "audio-24khz-96kbitrate-mono-mp3",
+            "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3",
             "User-Agent": "ozan-narrate",
         },
         ssml.encode("utf-8"),
@@ -97,7 +97,7 @@ def azure(units, first):
 # ---------------------------------------------------------------- ElevenLabs
 def elevenlabs(units, first, prev_text="", next_text=""):
     key = os.environ["ELEVENLABS_API_KEY"]
-    voice = os.environ.get("ELEVEN_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb")
+    voice = os.environ.get("ELEVEN_VOICE_ID") or "JBFqnCBsd6RMkjVDRZzb"
     parts = ['<break time="2.0s" />'] if first else []
     for text, pause in units:
         if pause:
@@ -105,16 +105,31 @@ def elevenlabs(units, first, prev_text="", next_text=""):
         parts.append(text)
     payload = {
         "text": " ".join(parts),
-        "model_id": os.environ.get("ELEVEN_MODEL", "eleven_multilingual_v2"),
+        "model_id": os.environ.get("ELEVEN_MODEL") or "eleven_multilingual_v2",
         "voice_settings": {"stability": 0.62, "similarity_boost": 0.75, "style": 0.08, "speed": 0.9},
         "previous_text": prev_text[-600:],
         "next_text": next_text[:600],
     }
     return post(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128",
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_64",
         {"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"},
         json.dumps(payload, ensure_ascii=False).encode("utf-8"),
     )
+
+
+def render(s, prov):
+    """Bir hikayenin tamamını seslendirir, mp3 baytlarını döndürür."""
+    groups = chunks(s["sections"])
+    audio = bytearray()
+    for i, g in enumerate(groups):
+        if prov == "azure":
+            audio += azure(g, i == 0)
+        else:
+            prev = " ".join(t for t, _ in groups[i - 1]) if i else ""
+            nxt = " ".join(t for t, _ in groups[i + 1]) if i + 1 < len(groups) else ""
+            audio += elevenlabs(g, i == 0, prev, nxt)
+        print(f"  parça {i + 1}/{len(groups)} ✓")
+    return bytes(audio)
 
 
 def provider():
@@ -143,17 +158,8 @@ def main():
         if mp3.exists() and stamp.exists() and stamp.read_text().strip() == s["hash"]:
             print(f"= {s['title']}: hazır")
             continue
-        groups = chunks(s["sections"])
-        print(f"> {s['title']}: {s['chars']} karakter, {len(groups)} parça, {prov}")
-        audio = bytearray()
-        for i, g in enumerate(groups):
-            if prov == "azure":
-                audio += azure(g, i == 0)
-            else:
-                prev = " ".join(t for t, _ in groups[i - 1]) if i else ""
-                nxt = " ".join(t for t, _ in groups[i + 1]) if i + 1 < len(groups) else ""
-                audio += elevenlabs(g, i == 0, prev, nxt)
-            print(f"  parça {i + 1}/{len(groups)} ✓")
+        print(f"> {s['title']}: {s['chars']} karakter, {prov}")
+        audio = render(s, prov)
         mp3.write_bytes(bytes(audio))
         stamp.write_text(s["hash"])
         total += s["chars"]

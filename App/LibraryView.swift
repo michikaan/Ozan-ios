@@ -5,6 +5,7 @@ struct LibraryView: View {
     @EnvironmentObject var player: Player
     @State private var genre: String? = nil
     @State private var showPlayer = false
+    @State private var preparing: String? = nil
 
     private var filtered: [Story] {
         guard let genre else { return library.stories }
@@ -21,23 +22,38 @@ struct LibraryView: View {
                     genreChips
                     LazyVStack(spacing: 12) {
                         ForEach(filtered) { s in
-                            Button { open(s) } label: { StoryRow(story: s, active: player.story?.id == s.id) }
+                            Button { open(s) } label: {
+                                StoryRow(story: s, active: player.story?.id == s.id,
+                                         downloading: library.downloading.contains(s.id))
+                            }
                                 .buttonStyle(.plain)
                         }
                     }
                     if library.stories.isEmpty {
                         Text("Henüz hikaye yok.").foregroundStyle(Theme.dim)
                     }
+                    statusLine
                     Color.clear.frame(height: player.story == nil ? 20 : 96)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
             }
+            .refreshable { await library.refresh() }
             if player.story != nil {
                 MiniPlayer { showPlayer = true }
                     .padding(.horizontal, 12)
                     .padding(.bottom, 8)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .overlay {
+            if preparing != nil {
+                VStack(spacing: 12) {
+                    ProgressView().tint(Theme.amber)
+                    Text("Ses hazırlanıyor…").font(Theme.serif(16)).foregroundStyle(Theme.text)
+                }
+                .padding(28)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))
             }
         }
         .animation(.easeInOut(duration: 0.3), value: player.story?.id)
@@ -119,15 +135,44 @@ struct LibraryView: View {
         .buttonStyle(.plain)
     }
 
+    private var statusLine: some View {
+        HStack(spacing: 6) {
+            if library.refreshing {
+                ProgressView().controlSize(.mini)
+                Text("Yeni hikayelere bakılıyor…")
+            } else if library.offline {
+                Image(systemName: "wifi.slash")
+                Text("Çevrimdışı · indirilmiş hikayeler dinlenebilir")
+            } else if let d = library.lastUpdate {
+                Text("\(library.stories.count) hikaye · güncellendi \(d.formatted(.relative(presentation: .named)))")
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(Theme.dim.opacity(0.8))
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
+    }
+
     private func open(_ s: Story) {
-        player.open(s)
-        showPlayer = true
+        if s.needsDownload {
+            preparing = s.id
+            Task {
+                await library.ensureAudio(s)
+                preparing = nil
+                player.open(library.story(id: s.id) ?? s)
+                showPlayer = true
+            }
+        } else {
+            player.open(s)
+            showPlayer = true
+        }
     }
 }
 
 struct StoryRow: View {
     let story: Story
     let active: Bool
+    var downloading = false
 
     var body: some View {
         HStack(spacing: 14) {
@@ -137,10 +182,18 @@ struct StoryRow: View {
                 .frame(width: 48, height: 48)
                 .background(RoundedRectangle(cornerRadius: 14).fill(Theme.amber.opacity(0.10)))
             VStack(alignment: .leading, spacing: 4) {
-                Text(story.title)
-                    .font(Theme.serif(18, .medium))
-                    .foregroundStyle(Theme.text)
-                    .multilineTextAlignment(.leading)
+                HStack(spacing: 6) {
+                    Text(story.title)
+                        .font(Theme.serif(18, .medium))
+                        .foregroundStyle(Theme.text)
+                        .multilineTextAlignment(.leading)
+                    if story.isNew {
+                        Text("YENİ").font(.system(size: 9, weight: .bold)).tracking(0.8)
+                            .padding(.horizontal, 5).padding(.vertical, 2)
+                            .foregroundStyle(Theme.bgTop)
+                            .background(Capsule().fill(Theme.amber))
+                    }
+                }
                 Text([story.genre, story.mood].filter { !$0.isEmpty }.joined(separator: " · "))
                     .font(.footnote)
                     .foregroundStyle(Theme.dim)
@@ -151,6 +204,10 @@ struct StoryRow: View {
                 Text("\(story.minutes) dk").font(.footnote.monospacedDigit()).foregroundStyle(Theme.dim)
                 if active {
                     Image(systemName: "waveform").font(.caption).foregroundStyle(Theme.amber)
+                } else if downloading {
+                    ProgressView().controlSize(.mini)
+                } else if story.needsDownload {
+                    Image(systemName: "icloud.and.arrow.down").font(.caption2).foregroundStyle(Theme.dim.opacity(0.7))
                 } else if story.audio == nil {
                     Image(systemName: "iphone").font(.caption2).foregroundStyle(Theme.dim.opacity(0.7))
                 }
