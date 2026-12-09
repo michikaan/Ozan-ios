@@ -4,6 +4,7 @@ title: Kar Hanındaki Ozan
 genre: Ortaçağ, Masal
 mood: sıcak, büyülü
 source: özgün
+voice: elevenlabs
 ---
 
 Kar üç gündür yağıyordu ve geçit kapanmıştı.

@@ -3,7 +3,8 @@
 #
 # Anahtar yoksa Edge'in Türkçe nöral sesiyle (tr-TR-EmelNeural) seslendirir; anahtar eklenirse o kullanılır:
 #   GitHub → Settings → Secrets and variables → Actions
-#   AZURE_SPEECH_KEY + AZURE_SPEECH_REGION   ya da   ELEVENLABS_API_KEY (+ isteğe bağlı ELEVEN_VOICE_ID)
+#   AZURE_SPEECH_KEY + AZURE_SPEECH_REGION, ve/veya ELEVENLABS_API_KEY (+ Variables: ELEVEN_VOICE_ID)
+#   ElevenLabs yalnızca başlığında "voice: elevenlabs" olan hikayelerde kullanılır (kota küçük).
 #   Ses değiştirmek için Variables altında EDGE_VOICE = tr-TR-AhmetNeural
 name: Hikaye kataloğu
 
@@ -37,7 +38,9 @@ jobs:
           fi
 
       - name: Seslendirme aracı
-        run: pip install --quiet edge-tts
+        run: |
+          pip install --quiet edge-tts
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
 
       - name: Seslendir ve kataloğu yaz
         env:
@@ -46,7 +49,7 @@ jobs:
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
           AZURE_VOICE: ${{ secrets.AZURE_VOICE }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVEN_VOICE_ID: ${{ secrets.ELEVEN_VOICE_ID }}
+          ELEVEN_VOICE_ID: ${{ vars.ELEVEN_VOICE_ID }}
         run: python3 scripts/publish_library.py site
 
       - name: Yayınla

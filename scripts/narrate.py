@@ -60,7 +60,7 @@ def post(url, headers, body, tries=4):
             if e.code in (429, 500, 502, 503) and i < tries - 1:
                 time.sleep(5 * (i + 1))
                 continue
-            raise SystemExit(f"HTTP {e.code}: {msg}")
+            raise RuntimeError(f"HTTP {e.code}: {msg}")
         except urllib.error.URLError:
             if i < tries - 1:
                 time.sleep(5 * (i + 1))
@@ -198,19 +198,22 @@ def render(s, prov):
     return bytes(audio)
 
 
-def provider():
-    forced = os.environ.get("OZAN_TTS", "").lower()
-    if forced:
-        return forced
-    if os.environ.get("ELEVENLABS_API_KEY"):
+def provider(story=None):
+    """Hangi servis seslendirecek? Öncelik: hikayenin kendi 'voice' satırı → OZAN_TTS → Azure anahtarı → Edge.
+    ElevenLabs kotası küçük olduğu için yalnızca açıkça istenen hikayelerde kullanılır (voice: elevenlabs)."""
+    wanted = ((story or {}).get("voice") or os.environ.get("OZAN_TTS") or "").lower()
+    if wanted == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY"):
         return "elevenlabs"
-    if os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"):
+    if wanted in ("azure", "") and os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"):
         return "azure"
     try:
         import edge_tts  # noqa: F401
         return "edge"
     except ImportError:
         return None
+
+
+CODE = {"edge": "e", "azure": "a", "elevenlabs": "l"}
 
 
 def main():
