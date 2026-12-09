@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T23:50:10+00:00",
+ "updated": "2026-12-09T23:53:37+00:00",
  "stories": [
   {
    "id": "uyuyanlarin-bekcisi",
@@ -191,9 +191,9 @@
    "mood": "sıcak, büyülü",
    "source": "özgün",
    "minutes": 10,
-   "audio": "audio/kar-hanindaki-ozan-d31a1c48ace.mp3",
-   "voice": "edge",
-   "audioBytes": 5016476,
+   "audio": "audio/kar-hanindaki-ozan-d31a1c48acl.mp3",
+   "voice": "elevenlabs",
+   "audioBytes": 5754632,
    "added": "2026-12-09",
    "sections": [
     [
