@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T22:35:23+00:00",
+ "updated": "2026-12-09T23:36:00+00:00",
  "stories": [
   {
    "id": "uyuyanlarin-bekcisi",
@@ -9,8 +9,9 @@
    "mood": "dingin, hüzünlü",
    "source": "özgün",
    "minutes": 12,
-   "audio": null,
-   "audioBytes": 0,
+   "audio": "audio/uyuyanlarin-bekcisi-5abea14a54e.mp3",
+   "voice": "edge",
+   "audioBytes": 5636828,
    "added": "2026-12-09",
    "sections": [
     [
@@ -93,8 +94,9 @@
    "mood": "melankolik, sıcak",
    "source": "özgün",
    "minutes": 11,
-   "audio": null,
-   "audioBytes": 0,
+   "audio": "audio/yagmur-sehrinin-tamircisi-0d2f263e9ae.mp3",
+   "voice": "edge",
+   "audioBytes": 5494844,
    "added": "2026-12-09",
    "sections": [
     [
@@ -189,8 +191,9 @@
    "mood": "sıcak, büyülü",
    "source": "özgün",
    "minutes": 10,
-   "audio": null,
-   "audioBytes": 0,
+   "audio": "audio/kar-hanindaki-ozan-d31a1c48ace.mp3",
+   "voice": "edge",
+   "audioBytes": 5016476,
    "added": "2026-12-09",
    "sections": [
     [
@@ -271,8 +274,9 @@
    "mood": "dingin, gizemli",
    "source": "özgün",
    "minutes": 9,
-   "audio": null,
-   "audioBytes": 0,
+   "audio": "audio/batik-kutuphane-87b5334900e.mp3",
+   "voice": "edge",
+   "audioBytes": 4058876,
    "added": "2026-12-09",
    "sections": [
     [
@@ -345,8 +349,9 @@
    "mood": "derin, huzurlu",
    "source": "özgün",
    "minutes": 8,
-   "audio": null,
-   "audioBytes": 0,
+   "audio": "audio/tasin-kalbi-acf843552de.mp3",
+   "voice": "edge",
+   "audioBytes": 3859292,
    "added": "2026-12-09",
    "sections": [
     [
@@ -415,8 +420,9 @@
    "mood": "hüzünlü, şifalı",
    "source": "H. C. Andersen'in \"Nattergalen\" (1843) masalından serbest uyarlama",
    "minutes": 10,
-   "audio": null,
-   "audioBytes": 0,
+   "audio": "audio/bulbul-andersen-dcadd98b5fe.mp3",
+   "voice": "edge",
+   "audioBytes": 4861676,
    "added": "2026-12-09",
    "sections": [
     [
