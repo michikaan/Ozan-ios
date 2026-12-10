@@ -7,10 +7,14 @@ echo === Ozan USB kurulumu ===
 echo iPhone USB ile takili ve kilidi acik olsun. "Bu bilgisayara guven" cikarsa Guven de.
 echo.
 
-if not exist "Ozan.ipa" (
+rem En yeni indirilen Ozan*.ipa dosyasini kullan ("Ozan (1).ipa" gibi kopyalar dahil)
+set "IPA="
+for /f "delims=" %%F in ('dir /b /o-d "Ozan*.ipa" 2^>nul') do if not defined IPA set "IPA=%%F"
+if not defined IPA (
   echo [HATA] Ozan.ipa bu klasorde yok: %~dp0
   pause & exit /b 1
 )
+echo Kurulacak dosya: %IPA%
 
 set PY=
 set "P312=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
@@ -46,7 +50,7 @@ if errorlevel 1 (
 
 echo.
 echo [4/4] Ozan yukleniyor...
-%PY% -m pymobiledevice3 apps install "Ozan.ipa"
+%PY% -m pymobiledevice3 apps install "%IPA%"
 if errorlevel 1 (
   echo.
   echo [HATA] Yukleme basarisiz. Bu pencerenin ekran goruntusunu Claude'a at.
